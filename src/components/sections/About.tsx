@@ -1,84 +1,152 @@
 import { motion } from "framer-motion";
-import { CheckCircle } from "lucide-react";
-import { SectionHeader } from "@/components/SectionHeader";
+import { Server, Brain, Cpu, CheckCircle, type LucideIcon } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { personalInfo, techStack } from "@/config/content";
-import { useMotionVariants, viewportOnce } from "@/lib/motion";
+
+const icons: Record<string, LucideIcon> = { Server, Brain, Cpu };
+const focusAreas = personalInfo.focusAreas.map((area) => ({
+  ...area,
+  icon: icons[area.icon] ?? Server,
+}));
+const highlights = personalInfo.highlights;
 
 export function About() {
-  const { fade, stagger } = useMotionVariants();
-
   return (
-    <section id="about" className="section-pad relative bg-background">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10">
-        <SectionHeader
-          eyebrow="About"
-          title="Backends that make AI useful"
-          lead={personalInfo.bio}
-        />
-
-        <div className="mt-16 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            className="space-y-10"
+    <section id="about" className="py-24 bg-muted/30">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="max-w-6xl mx-auto"
+        >
+          {/* Section Header */}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <div>
-              <h3 className="font-heading text-xl font-semibold tracking-tight">What I can show</h3>
-              <ul className="mt-5 space-y-3.5">
-                {personalInfo.highlights.map((item) => (
-                  <motion.li
-                    key={item}
-                    variants={fade}
-                    className="flex gap-3 text-[15px] leading-relaxed text-foreground/80"
-                  >
-                    <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary/80" />
-                    <span>{item}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
+            <h2 className="font-heading font-bold text-4xl md:text-5xl mb-6">
+              About Me
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-8" />
+          </motion.div>
 
-            <div>
-              <h3 className="font-heading text-xl font-semibold tracking-tight">Core stack</h3>
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
-                {techStack.map((tech) => (
-                  <span key={tech.name} className="hairline-chip text-sm">
-                    {tech.name}
-                  </span>
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            {/* Bio Section */}
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-8"
+            >
+              <div className="flex items-center gap-5">
+                <img
+                  src="/og-portrait.jpg"
+                  alt="Portrait of Hammad Tahir"
+                  className="h-24 w-24 rounded-2xl object-cover shadow-md ring-1 ring-border"
+                />
+                <div>
+                  <p className="font-heading text-2xl font-semibold">{personalInfo.name}</p>
+                  <p className="text-primary font-medium">{personalInfo.title}</p>
+                </div>
+              </div>
+
+              <div className="prose prose-lg max-w-none">
+                <p className="text-muted-foreground leading-relaxed text-lg">
+                  {personalInfo.bio}
+                </p>
+              </div>
+
+              {/* Experience Highlights */}
+              <div className="space-y-4">
+                <h3 className="font-heading font-semibold text-xl mb-4">
+                  Experience Highlights
+                </h3>
+                <div className="space-y-3">
+                  {highlights.map((highlight, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.6, delay: 0.1 * index }}
+                      className="flex items-start gap-3"
+                    >
+                      <CheckCircle className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                      <p className="text-muted-foreground">{highlight}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Tech Stack Badges */}
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                <h3 className="font-heading font-semibold text-xl mb-4">
+                  Tech Stack
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {techStack.map((tech) => (
+                    <Badge
+                      key={tech}
+                      variant="outline"
+                      className="border-border bg-muted text-foreground px-3 py-1"
+                    >
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Focus Areas Cards */}
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-6"
+            >
+              <h3 className="font-heading font-semibold text-xl mb-6 lg:text-center">
+                Focus Areas
+              </h3>
+              
+              <div className="grid gap-6">
+                {focusAreas.map((area, index) => (
+                  <motion.div
+                    key={area.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 * index }}
+                    whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                  >
+                    <Card className="border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-lg transition-all duration-300">
+                      <CardContent className="p-6">
+                        <div className="flex items-start gap-4">
+                          <div className="p-2 bg-primary/10 rounded-lg">
+                            <area.icon className="w-6 h-6 text-primary" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-heading font-semibold text-lg mb-2">
+                              {area.title}
+                            </h4>
+                            <p className="text-muted-foreground">
+                              {area.description}
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
                 ))}
               </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            className="space-y-10"
-          >
-            {personalInfo.focusAreas.map((area, i) => (
-              <motion.div
-                key={area.title}
-                variants={fade}
-                className="group border-l-2 border-transparent pl-0 transition-colors duration-300 hover:border-primary/40"
-              >
-                <p className="font-heading text-xs font-medium tracking-[0.2em] text-muted-foreground transition-colors group-hover:text-primary/80">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h4 className="mt-2 font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-                  {area.title}
-                </h4>
-                <div className="section-rule mt-3 opacity-60 transition-opacity group-hover:opacity-100" />
-                <p className="mt-4 text-sm leading-relaxed text-foreground/80 sm:text-[15px]">
-                  {area.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

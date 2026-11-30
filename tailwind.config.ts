@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss";
-import animate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -20,10 +19,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				'heading': ['"Bricolage Grotesque"', 'sans-serif'],
-				'display': ['"Bricolage Grotesque"', 'sans-serif'],
-				'body': ['"Source Sans 3"', 'sans-serif'],
-				'sans': ['"Source Sans 3"', 'sans-serif'],
+				'heading': ['Space Grotesk', 'sans-serif'],
+				'body': ['Inter', 'sans-serif'],
+				'sans': ['Inter', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -150,5 +148,5 @@ export default {
 			}
 		}
 	},
-	plugins: [animate],
+	plugins: [require("tailwindcss-animate")],
 } satisfies Config;

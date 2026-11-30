@@ -37,7 +37,6 @@ export const personalInfo = {
 
 export const skills = {
   Backend: {
-    tier: "core" as const,
     items: [
       "Python",
       "FastAPI",
@@ -53,12 +52,10 @@ export const skills = {
     color: "emerald",
   },
   Data: {
-    tier: "core" as const,
     items: ["PostgreSQL", "Redis", "SQLite", "SQL", "pgvector"],
     color: "violet",
   },
   "Applied AI": {
-    tier: "core" as const,
     items: [
       "LLM APIs",
       "RAG",
@@ -70,30 +67,21 @@ export const skills = {
     ],
     color: "sky",
   },
-  ML: {
-    tier: "applied" as const,
-    items: ["Scikit-learn", "Feature pipelines", "Evaluation", "NER fine-tuning"],
-    color: "sky",
+  "ML / DL": {
+    items: ["PyTorch", "Hugging Face", "Scikit-learn", "Transformers", "NER fine-tuning"],
+    color: "pink",
   },
-  DL: {
-    tier: "applied" as const,
-    items: ["PyTorch", "Hugging Face", "Transformers", "BART", "Bi-LSTM"],
-    color: "violet",
-  },
-  CV: {
-    tier: "applied" as const,
+  "Computer Vision": {
     items: ["OpenCV", "ResNet50", "TensorFlow/Keras", "Image preprocessing"],
     color: "orange",
   },
   Frontend: {
-    tier: "also" as const,
     items: ["Next.js", "TypeScript", "React", "Flutter", "Django templates"],
     color: "blue",
   },
   DevOps: {
-    tier: "core" as const,
     items: ["Docker", "Docker Compose", "Linux", "Nginx", "Git", "GitHub Actions", "CI/CD"],
-    color: "orange",
+    color: "emerald",
   },
 };
 
@@ -132,12 +120,12 @@ export const timeline = [
 ];
 
 export const techStack = [
-  { name: "Python", icon: "Snake" },
-  { name: "FastAPI", icon: "Zap" },
-  { name: "PostgreSQL", icon: "Database" },
-  { name: "Redis", icon: "Layers" },
-  { name: "Docker", icon: "Container" },
-  { name: "LLM APIs", icon: "Brain" },
-  { name: "RAG", icon: "Bot" },
-  { name: "SQLAlchemy", icon: "Server" },
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "LLM APIs",
+  "RAG",
+  "SQLAlchemy",
 ];
